@@ -18,3 +18,7 @@ export function petMeta(pet: PetFields, today: Date = new Date()): string {
   const size = pet.size ? (female ? SIZE_FEMALE : SIZE_MALE)[pet.size] : null;
   return [species, size, formatAge(birthMonthToAge(pet.estimatedBirthDate, today))].filter(Boolean).join(" · ");
 }
+
+export function toReviewLabel(count: number): string {
+  return count === 1 ? "publicación a revisar" : "publicaciones a revisar";
+}

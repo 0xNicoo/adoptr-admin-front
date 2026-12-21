@@ -7,7 +7,7 @@ import { getReportedPublications } from "@/lib/api/calls/moderation";
 import type { Page, ReportedPublication } from "@/lib/api/models/moderation";
 import { redirectOnAuthError } from "@/lib/auth/moderator";
 import { formatDateTime } from "@/lib/format";
-import { petMeta } from "@/lib/moderation/labels";
+import { petMeta, toReviewLabel } from "@/lib/moderation/labels";
 import { parseReportsQuery, reportsHref, type ReportedFilter } from "@/lib/moderation/reports-query";
 
 export const metadata: Metadata = { title: "Publicaciones reportadas — Adoptr Admin" };
@@ -52,7 +52,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
         </div>
         <div className="min-w-[150px] rounded-field border-2 border-ink bg-surface px-5 py-3">
           <p className="font-display text-[38px] leading-none">{pendingTotal}</p>
-          <p className="text-sm font-semibold">publicaciones a revisar</p>
+          <p className="text-sm font-semibold">{toReviewLabel(pendingTotal)}</p>
         </div>
       </div>
 

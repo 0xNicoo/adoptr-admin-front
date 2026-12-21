@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { STATE_LABEL, petMeta } from "./labels";
+import { STATE_LABEL, petMeta, toReviewLabel } from "./labels";
 
 const today = new Date("2026-12-21T09:00:00");
 
@@ -33,4 +33,10 @@ describe("petMeta", () => {
     expect(petMeta({ species: "DOG", sex: "UNKNOWN", size: "SMALL", estimatedBirthDate: "2026-11" }, today)).toBe(
       "Perro · Pequeño · 1 mes",
     ));
+});
+
+describe("toReviewLabel", () => {
+  it("una", () => expect(toReviewLabel(1)).toBe("publicación a revisar"));
+  it("varias", () => expect(toReviewLabel(3)).toBe("publicaciones a revisar"));
+  it("ninguna", () => expect(toReviewLabel(0)).toBe("publicaciones a revisar"));
 });
