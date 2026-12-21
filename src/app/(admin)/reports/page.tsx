@@ -50,7 +50,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
             Publicaciones con reportes de usuarios pendientes de revisión. La identidad de quien reporta no se muestra.
           </p>
         </div>
-        <div className="min-w-[150px] rounded-field border-2 border-l-8 border-ink border-l-cta bg-surface px-5 py-3">
+        <div className="min-w-[150px] rounded-field border-2 border-ink bg-surface px-5 py-3">
           <p className="font-display text-[38px] leading-none">{pendingTotal}</p>
           <p className="text-sm font-semibold">publicaciones a revisar</p>
         </div>
