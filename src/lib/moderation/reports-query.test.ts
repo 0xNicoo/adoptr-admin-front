@@ -8,6 +8,7 @@ describe("parseReportsQuery", () => {
   it("valores inválidos", () =>
     expect(parseReportsQuery({ filter: "foo", page: "-2" })).toEqual({ filter: "PENDING", page: 1 }));
   it("página no numérica", () => expect(parseReportsQuery({ page: "abc" }).page).toBe(1));
+  it("página que no entra en un int del back", () => expect(parseReportsQuery({ page: "99999999999" }).page).toBe(1));
   it("página con decimales", () => expect(parseReportsQuery({ page: "2.5" }).page).toBe(1));
   it("parámetros repetidos toma el primero", () =>
     expect(parseReportsQuery({ filter: ["removed", "pending"], page: ["2", "9"] })).toEqual({ filter: "REMOVED", page: 2 }));

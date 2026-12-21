@@ -11,7 +11,12 @@ export function useModerationAction() {
   const toast = useToast();
   const [pending, startTransition] = useTransition();
 
-  function run(action: () => Promise<ModerationResult>, success: string, onDone?: () => void) {
+  function run(
+    action: () => Promise<ModerationResult>,
+    success: string,
+    onDone?: () => void,
+    onError?: (message: string) => void,
+  ) {
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
@@ -20,11 +25,15 @@ export function useModerationAction() {
         router.refresh();
         return;
       }
-      toast(moderationErrorMessage(result.code));
+      const message = moderationErrorMessage(result.code);
       if (shouldRefreshOn(result.code)) {
         onDone?.();
+        toast(message);
         router.refresh();
+        return;
       }
+      if (onError) onError(message);
+      else toast(message);
     });
   }
 

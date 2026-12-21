@@ -16,7 +16,7 @@ function first(value: string | string[] | undefined): string | undefined {
 export function parseReportsQuery(params: Params): ReportsQuery {
   const filter = first(params.filter)?.toUpperCase() === "REMOVED" ? "REMOVED" : "PENDING";
   const raw = first(params.page);
-  const page = raw && /^\d+$/.test(raw) && Number(raw) >= 1 ? Number(raw) : 1;
+  const page = raw && /^\d{1,9}$/.test(raw) && Number(raw) >= 1 ? Number(raw) : 1;
   return { filter, page };
 }
 

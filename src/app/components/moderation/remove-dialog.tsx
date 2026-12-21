@@ -37,11 +37,16 @@ export default function RemoveButton({
       setError(checked.error);
       return;
     }
-    run(() => removePublicationAction(publicationId, checked.reason), removedToast(pendingReports), () => {
-      setOpen(false);
-      setReason("");
-      setError(null);
-    });
+    run(
+      () => removePublicationAction(publicationId, checked.reason),
+      removedToast(pendingReports),
+      () => {
+        setOpen(false);
+        setReason("");
+        setError(null);
+      },
+      setError,
+    );
   }
 
   return (
