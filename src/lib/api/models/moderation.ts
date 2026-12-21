@@ -35,3 +35,36 @@ export interface ReportedPublication {
   pendingReports: number;
   lastReportedAt: string | null;
 }
+
+export interface Owner {
+  profileId: number;
+  displayName: string;
+  profileType: ProfileType;
+  photoUrl: string | null;
+}
+
+export interface Removal {
+  removedAt: string;
+  moderatorName: string;
+  reason: string;
+}
+
+export interface ModeratedReport {
+  id: number;
+  reasonCode: string;
+  reasonLabel: string;
+  comment: string | null;
+  status: ReportStatus;
+  createdAt: string;
+  closedAt: string | null;
+}
+
+export interface ModeratedPublication {
+  publication: AdoptionSummary;
+  description: string;
+  photoUrls: string[];
+  owner: Owner | null;
+  state: PublicationModerationState;
+  removal: Removal | null;
+  reports: ModeratedReport[];
+}
