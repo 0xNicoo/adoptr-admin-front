@@ -11,12 +11,10 @@ import { useModerationAction } from "./use-moderation-action";
 export default function RemoveButton({
   publicationId,
   petName,
-  ownerName,
   pendingReports,
 }: {
   publicationId: number;
   petName: string;
-  ownerName: string;
   pendingReports: number;
 }) {
   const [open, setOpen] = useState(false);
@@ -62,11 +60,10 @@ export default function RemoveButton({
             <div aria-hidden="true" className="h-2 bg-danger" />
             <div className="flex flex-col gap-3.5 px-6 pt-5 pb-6 md:px-[26px]">
               <DialogTitle className="font-display text-[30px] leading-tight md:text-[34px]">
-                Eliminar publicación «{petName}»
+                ¿Eliminar publicación &quot;{petName}&quot;?
               </DialogTitle>
               <Description className="text-base">
-                La publicación dejará de mostrarse en el catálogo y en el perfil de {ownerName}. Los reportes pendientes (
-                {pendingReports}) se marcarán como resueltos.
+                Los reportes pendientes para esta publicación se marcarán como resueltos.
               </Description>
               <label htmlFor="removal-reason" className="text-[15px] font-bold">
                 Motivo de la eliminación
@@ -92,7 +89,7 @@ export default function RemoveButton({
                 role={error ? "alert" : undefined}
                 className={`flex justify-between gap-3 text-sm ${error ? "font-semibold text-danger" : "text-ink-soft"}`}
               >
-                <span>{error ?? "Obligatorio. Queda registrado en el historial de moderación."}</span>
+                <span>{error ?? "Obligatorio, queda registrado en el historial de moderación."}</span>
                 <span>
                   {reason.length}/{REMOVAL_REASON_MAX}
                 </span>

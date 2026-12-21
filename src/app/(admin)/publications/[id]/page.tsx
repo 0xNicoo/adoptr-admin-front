@@ -37,7 +37,6 @@ export default async function PublicationPage({ params }: { params: Params }) {
   const data = await load((await params).id);
   const pet = data.publication;
   const pending = data.reports.filter((r) => r.status === "PENDING").length;
-  const ownerName = data.owner?.displayName ?? "quien la publicó";
   const webUrl = process.env.ADOPTR_WEB_URL;
 
   return (
@@ -101,7 +100,7 @@ export default async function PublicationPage({ params }: { params: Params }) {
         </aside>
 
         <section className="flex w-full min-w-0 flex-col gap-6">
-          <StatePanel data={data} ownerName={ownerName} pending={pending} />
+          <StatePanel data={data} pending={pending} />
 
           <div>
             <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-3">
@@ -124,7 +123,7 @@ export default async function PublicationPage({ params }: { params: Params }) {
   );
 }
 
-function StatePanel({ data, ownerName, pending }: { data: ModeratedPublication; ownerName: string; pending: number }) {
+function StatePanel({ data, pending }: { data: ModeratedPublication; pending: number }) {
   if (data.state === "REMOVED_BY_MODERATION") {
     return (
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-field border-2 border-l-8 border-danger bg-danger-soft px-6 py-[18px]">
@@ -176,7 +175,6 @@ function StatePanel({ data, ownerName, pending }: { data: ModeratedPublication; 
       <RemoveButton
         publicationId={data.publication.id}
         petName={data.publication.petName}
-        ownerName={ownerName}
         pendingReports={pending}
       />
     </div>
