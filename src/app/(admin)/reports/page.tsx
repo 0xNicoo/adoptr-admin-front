@@ -47,7 +47,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
             Publicaciones reportadas
           </h1>
           <p className="max-w-[640px] text-[17px] text-ink-soft">
-            Publicaciones con reportes de usuarios pendientes de revisión. La identidad de quien reporta no se muestra.
+            Publicaciones con reportes de usuarios pendientes de revisión.
           </p>
         </div>
         <div className="min-w-[150px] rounded-field border-2 border-ink bg-surface px-5 py-3">
