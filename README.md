@@ -24,3 +24,10 @@ npm run build
 ```
 
 El Client ID de Google tiene que tener `http://localhost:3001` entre sus orígenes autorizados. Si todavía no lo tiene, frená el `npm run dev` del front público y levantá el admin en el 3000, que ya está autorizado: `npm run dev -- -p 3000`.
+
+## Probar con el back
+
+1. Levantá `adoptr-back` con la rama de moderación y tu email de Google en `MODERATOR_EMAILS` (en su `.env.local`).
+2. Reportá una publicación desde `adoptr-front` con otra cuenta (o cargá reportes a mano en la base).
+3. Entrá al admin: la bandeja tiene que mostrar la publicación en «Pendientes». Desde «Revisar» probá eliminar (con motivo), restaurar y descartar.
+4. Con una cuenta que no esté en `MODERATOR_EMAILS`, el login tiene que decir «No tenés acceso a la administración de Adoptr.».

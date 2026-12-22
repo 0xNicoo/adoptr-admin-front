@@ -87,8 +87,8 @@ export default function LoginCard({ denied }: { denied: boolean }) {
         </div>
         <div className="flex flex-col gap-5 px-6 py-8 sm:px-10">
           <div className="flex flex-col gap-2">
-            <h1 className="font-display text-4xl leading-tight text-primary">Moderación</h1>
-            <p className="text-[17px] leading-relaxed">Ingresá con tu cuenta de Google de moderación.</p>
+            <h1 className="font-display text-4xl leading-tight text-primary">Administración Adoptr</h1>
+            <p className="text-[17px] leading-relaxed">Ingresá con tu cuenta de Google de moderador.</p>
           </div>
           <div className="rounded-full border-3 border-ink bg-white p-1.5 shadow-hard">
             <div className="relative flex min-h-11 items-center justify-center">
